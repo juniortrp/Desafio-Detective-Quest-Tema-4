@@ -1,0 +1,41 @@
+-- SCRIPT RECUPERADO DO SERVIDOR PRINCIPAL – ÚLTIMA MODIFICAÇÃO: 2025-12-01 23:47
+-- ATENÇÃO: BACKUP DANIFICADO. NÃO CONFIE EM TODOS OS DADOS.
+
+CREATE TABLE pacientes (
+    nome VARCHAR(100),
+    cpf VARCHAR(14),
+    data_nascimento DATE,
+    endereco VARCHAR(255),
+    telefone VARCHAR(15),
+    nome_medico VARCHAR(100),       -- ❌ Redundância: nome do médico repetido
+    crm_medico VARCHAR(10),         -- ❌ Deveria ser FK, mas não há tabela 'medicos'
+    especialidade_medico VARCHAR(50), -- ❌ Dado derivado, viola 2FN
+    data_consulta DATE,
+    horario_consulta TIME,
+    diagnostico TEXT,
+    medicamento_prescrito VARCHAR(100)
+);
+
+-- Inserções suspeitas encontradas:
+INSERT INTO pacientes VALUES
+('Ana Silva', '123.456.789-00', '1985-03-12', 'Rua A, 123', '(11) 98765-4321', 'Dr. Elias', 'CRM-SP12345', 'Cardiologia', '2025-11-28', '10:00', 'Hipertensão leve', 'Losartana'),
+('Bruno Costa', '234.567.890-11', '1990-07-22', 'Av. B, 456', '(11) 97654-3210', 'Dr. Elias', 'CRM-SP12345', 'Cardiologia', '2025-11-28', '11:00', 'Arritmia', 'Amiodarona'),
+('Carla Mendes', '345.678.901-22', '1978-11-05', 'Rua C, 789', '(11) 96543-2109', 'Dra. Lima', 'CRM-SP67890', 'Dermatologia', '2025-11-29', '14:00', 'Psoríase', 'Clobetasol'),
+('Diego Alves', '456.789.012-33', '2000-01-15', 'Av. D, 101', '(11) 95432-1098', 'Dr. Elias', 'CRM-SP12345', 'Cardiologia', '2025-12-01', '09:00', 'Check-up', 'Nenhum');
+
+-- Tabela de login (fragmento)
+CREATE TABLE usuarios (
+    user VARCHAR(50),
+    senha VARCHAR(50),          -- ❌ Senha em texto claro!
+    perfil VARCHAR(20)
+);
+
+INSERT INTO usuarios VALUES
+('admin', '123456', 'administrador'),
+('drlima', 'senha123', 'medico'),
+('dr_elias', 'minhasenha', 'medico'),
+('estagiario', 'abc123', 'estagiario');
+
+-- 🕵️ COMENTÁRIO SUSPEITO ENCONTRADO NO LOG DO SISTEMA:
+-- "Quem roubou os dados do Dr. Elias? A resposta está na relação oculta... procure onde o CRM não bate com a especialidade."
+-- P.S.: O estagiário acessou o sistema às 23:58. Coincidência?
